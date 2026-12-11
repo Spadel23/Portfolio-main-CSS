@@ -1,87 +1,262 @@
-/* Grundlayout */
+/* =========================================
+   1. GRUNDLAYOUT, FÄRGER & TYPOGRAFI (Mobile First)
+   ========================================= */
 body {
   margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
   line-height: 1.6;
-  background: #f4f6f8;
-  color: #222;
+  background-color: #f4f6f8;
+  color: #222222;
 }
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: #111827;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: #1d4ed8;
+}
+
+a:hover {
+  color: #1e40af;
+}
+
 main, .brand-header, .page-meta {
-  max-width: 850px;
-  margin: 20px auto;
+  max-width: 900px;
+  margin: 16px auto;
   padding: 20px;
-  background: white;
+  background-color: #ffffff;
   border-radius: 6px;
 }
+
+section {
+  margin-bottom: 2rem;
+}
+
 img {
   max-width: 100%;
   height: auto;
+  display: block;
 }
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-top: 0.5rem;
+}
+
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #1d4ed8;
+  margin-bottom: 0.4rem;
+}
+
+/* Tillgänglighet: hoppa till innehåll & tydlig fokusmarkering */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 8px 12px;
+}
+
+.skip-link:focus {
+  position: static;
+  display: inline-block;
+  margin: 8px;
+}
+
 :focus-visible {
   outline: 3px solid #1d4ed8;
   outline-offset: 3px;
 }
 
-/* Meny (BEM) */
-.main-nav { }
+
+/* =========================================
+   2. HEADER & MENY (BEM + Flexbox)
+   ========================================= */
+.brand-header__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.brand-header__logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #111827;
+  text-decoration: none;
+}
+
 .main-nav__list {
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .main-nav__link {
-  color: #333;
+  color: #333333;
   font-weight: bold;
-}
-.main-nav__link--active {
-  color: #1d4ed8;
+  text-decoration: none;
+  padding-bottom: 2px;
 }
 
-/* Projekt och referenser (BEM) */
-.project-card, .testimonial-card {
-  border: 1px solid #ddd;
-  padding: 15px;
-  margin-top: 15px;
+.main-nav__link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
 }
+
+.main-nav__link--active {
+  color: #1d4ed8;
+  border-bottom: 2px solid #1d4ed8;
+}
+
+
+/* =========================================
+   3. PROJEKTSEKTION (BEM + CSS Grid)
+   ========================================= */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 1.5rem;
+}
+
+.project-card {
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+
+/* Modifier för utvalt projekt */
 .project-card--featured {
   border-left: 4px solid #1d4ed8;
+  background-color: #f8fafc;
 }
-.project-card__title, .testimonial-card__author {
+
+.project-card__meta {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 0.4rem;
+}
+
+.project-card__title {
   margin-top: 0;
 }
 
-/* Kompetensmatris (BEM - beskriver komponenten, inte <table>) */
-.skill-matrix {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-.skill-matrix__cell {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
 
-/* Meddelandekomponent (BEM - beskriver komponenten, inte <form>/<input>) */
-.message-box { }
+/* =========================================
+   4. KONTAKTFORMULÄR (BEM)
+   ========================================= */
 .message-box__field {
   margin: 15px 0;
   min-width: 0;
 }
+
+.message-box__label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
 .message-box__control {
   width: 100%;
   box-sizing: border-box;
   padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
 }
 
-/* Knapp (BEM) */
+
+/* =========================================
+   5. KNAPP (BEM)
+   ========================================= */
 .button {
   display: inline-block;
-  padding: 8px 14px;
-  background: #1d4ed8;
-  color: white;
+  padding: 10px 16px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
   border: none;
+  border-radius: 4px;
   cursor: pointer;
+}
+
+.button:hover {
+  background-color: #1e40af;
+  color: #ffffff;
+}
+
+
+/* =========================================
+   6. FOOTER
+   ========================================= */
+.page-meta {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+
+/* =========================================
+   7. RESPONSIVITET (Media Query för surfplatta/dator)
+   ========================================= */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  main, .brand-header, .page-meta {
+    margin: 24px auto;
+    padding: 28px;
+  }
+
+  /* Lägger logga och meny bredvid varandra på bredare skärmar */
+  .brand-header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Ändrar projektkorten från 1 kolumn till 3 kolumner med CSS Grid */
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
